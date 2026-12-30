@@ -266,7 +266,7 @@ sub decode {
   my $decoded;
   my $output="";
   for($compression){
-    if(/deflate/){
+    if(/deflate/i){
       $decoded=decode_base64($data);
       rawinflate(\$decoded, \$output) or die $RawInflateError;
     }
